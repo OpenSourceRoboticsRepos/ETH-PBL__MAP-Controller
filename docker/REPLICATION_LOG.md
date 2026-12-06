@@ -96,7 +96,8 @@ same linear tire model as the `SIM_linear` LUT and has no real tire saturation.
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2023/repos/ETH-PBL__MAP-Controller
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ETH-PBL__MAP-Controller.git
+cd ETH-PBL__MAP-Controller
 docker build --progress=plain -t osrr/eth-pbl__map-controller:demo .
 docker run --rm --cpus=3 -e ROS_DOMAIN_ID=272 osrr/eth-pbl__map-controller:demo
 # variants
