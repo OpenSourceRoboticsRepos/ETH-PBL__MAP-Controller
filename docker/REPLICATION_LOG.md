@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/entrypoint.sh, docker/demo/{demo.launch,run_demo.bash,waypoint_scaler.py,lap_evaluator.py,package.xml,CMakeLists.txt}
 base_image: ros:noetic
-gpu_required: no
+gpu_required: "no"
 data: bundled (F1TENTH maps + global_wpnts.bag raceline waypoints)
 demo: headless F1TENTH sim on map "f", MAP (SIM_linear LUT) vs Pure Pursuit at speed scales 0.6/0.8/1.0/1.2, 3 laps each, lap time + lateral error table
 run_command: docker build -t osrr/eth-pbl__map-controller:demo . && docker run --rm --cpus=3 -e ROS_DOMAIN_ID=272 osrr/eth-pbl__map-controller:demo
 result: success
-result_detail: map f, 3 laps each: mean lat. error MAP vs PP 0.027/0.025 m (x0.6), 0.064/0.078 m (x0.8), 0.130/0.169 m (x1.0); MAP 0.13-0.28 s faster per lap; at x1.2 MAP completes (0.211 m) while PP crashes; RESULT: PASS (7/8)
+result_detail: "map f, 3 laps each: mean lat. error MAP vs PP 0.027/0.025 m (x0.6), 0.064/0.078 m (x0.8), 0.130/0.169 m (x1.0); MAP 0.13-0.28 s faster per lap; at x1.2 MAP completes (0.211 m) while PP crashes; RESULT: PASS (7/8)"
 fixes: none needed for build; added headless launch (no RViz), waypoint speed scaler, lap evaluator with off-track/stall detection, master on port 11572
 image_size: 3.26 GB
 build_minutes: 2
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
